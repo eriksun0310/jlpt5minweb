@@ -8,9 +8,17 @@ export const metadata = {
 
 const linkClass = "break-words text-blue-600 underline hover:text-blue-800";
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
+function Section({
+  id,
+  title,
+  children,
+}: {
+  id?: string;
+  title: string;
+  children: ReactNode;
+}) {
   return (
-    <section className="mt-10">
+    <section id={id} className="mt-10">
       <h2 className="text-xl font-semibold text-gray-900">{title}</h2>
       <div className="mt-3 space-y-3 leading-relaxed">{children}</div>
     </section>
@@ -153,7 +161,7 @@ export default function PrivacyPage() {
           </List>
         </Section>
 
-        <Section title="9. 資料保存與刪除">
+        <Section id="delete-data" title="9. 資料保存與刪除">
           <List>
             <li>移除本 App，即可刪除裝置上的學習紀錄。</li>
             <li>
@@ -161,7 +169,8 @@ export default function PrivacyPage() {
               Google 雲端硬碟的「管理應用程式」中刪除。
             </li>
             <li>
-              若要刪除您送出的回報，請來信並提供回報的單字與大約時間，方便我們找到該筆資料。
+              若要刪除您在壽司日檢送出的回報，請來信 <Email />
+              ，並提供回報的單字與大約時間，方便我們找到該筆資料。刪除範圍包括回報說明、聯絡方式、裝置代碼與裝置資訊。
             </li>
             <li>Google 與 Apple 保存的資料，依各公司的政策處理。</li>
           </List>
